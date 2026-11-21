@@ -37,7 +37,7 @@ Markdown front matter and shared layouts.
 - `dan-shim*.md` pages read from `_data/dan_shim.yml`.
 - `people.md` reads from `_data/people.yml`.
 - `research.md` reads from `_data/research.yml`.
-- `publications.md` reads from `_data/publications.yml`.
+- `publications.md` reads from `_data/publications_generated.yml`.
 - `resources.md` reads from `_data/resources.yml`.
 
 ### CV PDF
@@ -45,7 +45,7 @@ Markdown front matter and shared layouts.
 The canonical CV is built in the separate LaTeX repository at:
 
 ```text
-/Users/danshim/Git-Workspace/documents-latex/CV/build/cv-shim.pdf
+links/my-cv/build/cv-shim.pdf
 ```
 
 Synchronize it to the website's stable public URL after rebuilding the CV:
@@ -59,6 +59,32 @@ To detect an outdated website copy without changing it, run:
 ```zsh
 python scripts/update_cv.py --check
 ```
+
+The local `links/my-cv` symlink points to
+`/Users/danshim/Git-Workspace/documents-latex/CV`. Treat the linked repository as
+read-only; build the CV separately before synchronizing its PDF here.
+
+### Publication generation
+
+The full journal-article list in `links/my-cv` is the primary source. The scripts
+follow publication inputs from `cv-shim-publist.tex`, select the full CV branch,
+and exclude book chapters and non-peer-reviewed sections. Zotero exports under
+`knowledge/` optionally supply missing DOI metadata; they may be incomplete.
+Existing website-only citations and supplementary links are retained by default.
+
+```zsh
+python scripts/generate_publications.py
+python scripts/check_publications.py
+python -m unittest discover -s tests
+```
+
+The checker checks the active generated YAML by default and exits unsuccessfully
+for missing CV articles, duplicate CV articles, incorrect periods, or year order
+issues. Zotero omissions are informational. Generation fails before writing when
+the CV source is missing or uses unsupported citation macros. To inspect output
+without replacing the active website data, use `--output /tmp/publications.yml`
+and check it with `python scripts/check_publications.py --website /tmp/publications.yml`.
+Review the generated-data diff before publishing. No script builds or edits the CV.
 
 ## Preserved old site
 

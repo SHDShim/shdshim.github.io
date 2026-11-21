@@ -11,9 +11,7 @@ from pathlib import Path
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_SOURCE = Path(
-    "/Users/danshim/Git-Workspace/documents-latex/CV/build/cv-shim.pdf"
-)
+DEFAULT_SOURCE = REPOSITORY_ROOT / "links" / "my-cv" / "build" / "cv-shim.pdf"
 DESTINATION = REPOSITORY_ROOT / "assets/pdfs/cv-shim.pdf"
 
 

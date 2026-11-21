@@ -8,6 +8,7 @@ _site/
 vendor/bundle/
 
 knowledge/
+/links/
 __pycache__/
 *.pyc
 AGENTS.md
