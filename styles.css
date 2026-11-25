@@ -1061,10 +1061,6 @@ body:not(.home-page) .subpage-item p {
     justify-content: flex-start;
   }
 
-  .people-collage {
-    max-width: 300px;
-  }
-
   .home-intro {
     padding-top: 22px;
   }
